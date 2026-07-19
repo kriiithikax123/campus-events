@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Events</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Campus Events</h1>
+    <div id="auth-status" class="auth-status"></div>
+  </header>
+
+  <!-- Auth screen -->
+  <section id="auth-section" class="auth-section">
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Log in</button>
+        <button class="tab-btn" data-tab="register">Sign up</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+        <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+        <button type="submit">Log in</button>
+        <p id="login-error" class="form-error"></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="register-username" placeholder="Choose a username" required autocomplete="username">
+        <input type="password" id="register-password" placeholder="Choose a password" required autocomplete="new-password">
+        <button type="submit">Sign up</button>
+        <p id="register-error" class="form-error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main app (shown after login) -->
+  <main id="app-section" class="app-section hidden">
+    <section class="create-card">
+      <h2>Post an event</h2>
+      <form id="event-form" class="event-form">
+        <input type="text" id="event-title" placeholder="Event title" required>
+        <div class="row">
+          <input type="date" id="event-date" required>
+          <input type="time" id="event-time" required>
+        </div>
+        <input type="text" id="event-location" placeholder="Location (optional)">
+        <textarea id="event-description" placeholder="Description (optional)" rows="2"></textarea>
+        <button type="submit">Post event</button>
+        <p id="event-error" class="form-error"></p>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Upcoming events</h2>
+      <div id="events-list" class="events-list"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
